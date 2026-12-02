@@ -3,80 +3,65 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { CalendarDays, House, MapPin, ShoppingBag } from "lucide-react";
 import type { Locale } from "@/lib/config";
 import { languageName, locales } from "@/lib/i18n";
+import { NavBar } from "@/components/ui/tubelight-navbar";
 
-type Labels = { wigs: string; services: string; about: string; visit: string; book: string; menu: string; close: string };
+type Labels = { home: string; wigs: string; book: string; visit: string; menu: string };
+
+const short: Record<Locale, string> = { he: "עב", fr: "FR", en: "EN" };
 
 export function SiteHeader({ locale, brand, labels }: { locale: Locale; brand: string; labels: Labels }) {
-  const pathname = usePathname() || `/${locale}`;
-  const [open, setOpen] = useState(false);
-  useEffect(() => setOpen(false), [pathname]);
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
+  const pathname = (usePathname() || `/${locale}/`).replace(/\/$/, "");
   const rest = pathname.split("/").slice(2).join("/");
-  const links = [
-    { href: `/${locale}/wigs`, label: labels.wigs },
-    { href: `/${locale}#services`, label: labels.services },
-    { href: `/${locale}#about`, label: labels.about },
-    { href: `/${locale}#visit`, label: labels.visit },
+  const page = rest.split("/")[0];
+
+  // Sur l'accueil, l'onglet « Venir » s'allume quand la section adresse et horaires est à l'écran.
+  const [atVisit, setAtVisit] = useState(false);
+  useEffect(() => {
+    setAtVisit(false);
+    const el = document.getElementById("visit");
+    if (!el || page !== "") return;
+    const io = new IntersectionObserver(([e]) => setAtVisit(e.isIntersecting), { rootMargin: "-40% 0px -40% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [page]);
+
+  const items = [
+    { name: labels.home, url: `/${locale}/`, icon: House },
+    { name: labels.wigs, url: `/${locale}/wigs/`, icon: ShoppingBag },
+    { name: labels.book, url: `/${locale}/book/`, icon: CalendarDays },
+    { name: labels.visit, url: `/${locale}/#visit`, icon: MapPin },
   ];
-  const Lang = () => (
-    <nav className="lang" aria-label="Language">
-      {locales.map((l) => (
-        <Link key={l} href={`/${l}/${rest ? `${rest.replace(/\/$/, "")}/` : ""}`} lang={l} hrefLang={l} aria-current={l === locale ? "true" : undefined}>
-          {languageName[l]}
-        </Link>
-      ))}
-    </nav>
-  );
+  const active =
+    page === "" ? (atVisit ? labels.visit : labels.home) : page === "wigs" ? labels.wigs : page === "book" ? labels.book : null;
 
   return (
-    <header className="header">
-      <div className="wrap header__row">
-        <Link href={`/${locale}`} className="brand">
-          {brand}
-        </Link>
-        <nav className="nav" aria-label={labels.menu}>
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} aria-current={pathname.replace(/\/$/, "") === l.href ? "page" : undefined}>
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="header__actions">
-          <div className="nav"><Lang /></div>
-          <Link href={`/${locale}/book`} className="btn btn--primary header__book">
-            {labels.book}
+    <>
+      <header className="header">
+        <div className="wrap header__row">
+          <Link href={`/${locale}/`} className="brand">
+            {brand}
           </Link>
-          <button
-            type="button"
-            className="menu-btn"
-            aria-expanded={open}
-            aria-controls="drawer"
-            aria-label={open ? labels.close : labels.menu}
-            onClick={() => setOpen((o) => !o)}
-          >
-            {open ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
-          </button>
+          <nav className="lang" aria-label="Language">
+            {locales.map((l) => (
+              <Link
+                key={l}
+                href={`/${l}/${rest ? `${rest}/` : ""}`}
+                lang={l}
+                hrefLang={l}
+                aria-label={languageName[l]}
+                aria-current={l === locale ? "true" : undefined}
+              >
+                <span className="lang__long">{languageName[l]}</span>
+                <span className="lang__short" aria-hidden="true">{short[l]}</span>
+              </Link>
+            ))}
+          </nav>
         </div>
-      </div>
-      {open && (
-        <div id="drawer" className="drawer wrap">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} className="drawer__link" onClick={() => setOpen(false)}>
-              {l.label}
-            </Link>
-          ))}
-          <Lang />
-        </div>
-      )}
-    </header>
+      </header>
+      <NavBar items={items} active={active} label={labels.menu} />
+    </>
   );
 }

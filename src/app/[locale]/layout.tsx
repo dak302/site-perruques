@@ -8,7 +8,6 @@ import "@fontsource/assistant/600.css";
 import { site } from "@/lib/config";
 import { dirOf, isLocale, locales, t } from "@/lib/i18n";
 import { SiteHeader } from "@/components/SiteHeader";
-import { StickyBook } from "@/components/StickyBook";
 import "../globals.css";
 
 
@@ -35,9 +34,13 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const d = t(locale);
   return (
     <html lang={locale} dir={dirOf(locale)}>
-      <body className="has-sticky">
+      <body className="has-tubelight">
         <a href="#main" className="skip">{d.nav.skip}</a>
-        <SiteHeader locale={locale} brand={site.brand[locale]} labels={d.nav} />
+        <SiteHeader
+          locale={locale}
+          brand={site.brand[locale]}
+          labels={{ home: d.nav.home, wigs: d.nav.wigs, book: d.nav.appointment, visit: d.nav.visit, menu: d.nav.menu }}
+        />
         <main id="main">{children}</main>
         <footer className="footer">
           <div className="wrap">
@@ -45,7 +48,6 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <span>© {new Date().getFullYear()} · {d.footer.rights}</span>
           </div>
         </footer>
-        <StickyBook href={`/${locale}/book`} label={d.nav.book} />
       </body>
     </html>
   );
