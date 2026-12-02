@@ -7,7 +7,7 @@ import { visibleWigs, wigById } from "@/data/wigs";
 import { formatPrice, isLocale, t } from "@/lib/i18n";
 import { waLink } from "@/lib/phone";
 import { WigMedia } from "@/components/WigMedia";
-import { WigTag, wigAlt } from "@/components/WigTag";
+import { WigTag, wigAlt, wigTitle } from "@/components/WigTag";
 import { WigRequestForm } from "@/components/WigRequestForm";
 
 export const generateStaticParams = () => visibleWigs().map((w) => ({ id: String(w.id) }));
@@ -36,7 +36,7 @@ export default async function WigPage({ params }: { params: Promise<{ locale: st
       <div className="wig-page">
         <div className="wig-page__media"><WigMedia wig={wig} alt={alt} eager /></div>
         <div className="wig-page__info">
-          <h1 style={{ fontSize: "clamp(30px, 5vw, 44px)" }}>{wig.title || d.wigs.title}</h1>
+          <h1 style={{ fontSize: "clamp(30px, 5vw, 44px)" }}>{wig.title || wigTitle(d, wig)}</h1>
           <WigTag d={d} lengthCm={wig.length_cm} texture={wig.texture} color={wig.color} />
           {wig.price_from != null && <p className="lead num">{d.wigs.from}{formatPrice(locale, wig.price_from)}</p>}
           {wig.note && <p className="muted">{wig.note}</p>}

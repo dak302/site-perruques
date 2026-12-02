@@ -8,7 +8,7 @@ export function WigTag({ d, lengthCm, texture, color, className = "" }: { d: Dic
     <span className={`wig-tag ${className}`}>
       {parts.map((p, i) => (
         <span key={i}>
-          {i > 0 && <span className="wig-tag__sep" aria-hidden="true">· </span>}
+          {i > 0 && <span className="wig-tag__sep" aria-hidden="true">·</span>}
           {p}
         </span>
       ))}
@@ -18,3 +18,7 @@ export function WigTag({ d, lengthCm, texture, color, className = "" }: { d: Dic
 
 export const wigAlt = (d: Dict, w: { length_cm: number; texture: string; color: string }) =>
   `${d.wigs.textures[w.texture as WigTexture] ?? ""} · ${d.wigs.colors[w.color as WigColor] ?? ""} · ${w.length_cm} ${d.wigs.cm}`;
+
+// Titre d'une perruque sans nom de modèle : texture et couleur (« Bouclée · Roux »).
+export const wigTitle = (d: Dict, w: { texture: string; color: string }) =>
+  `${d.wigs.textures[w.texture as WigTexture] ?? ""} · ${d.wigs.colors[w.color as WigColor] ?? ""}`;

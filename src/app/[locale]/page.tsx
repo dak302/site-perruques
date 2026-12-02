@@ -59,7 +59,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <ZoomParallax
           label={d.wigsPreview.title}
           items={Array.from({ length: 7 }, (_, i) => {
-            const w = wigs[i % wigs.length];
+            const w = wigs[(i + 1) % wigs.length]; // décalé d'un cran : le centre n'est pas la photo du haut de page
             return <WigMedia key={i} wig={{ ...w, id: `zp${i}` }} alt={wigAlt(d, w)} />;
           })}
         />
@@ -127,7 +127,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       {/* À propos */}
       <section id="about" className="section section--alt" aria-labelledby="about-title">
-        <div className="wrap about">
+        <div className={`wrap about${portrait ? "" : " about--text"}`}>
           {portrait && (
             <div className="about__photo">
               {/* eslint-disable-next-line @next/next/no-img-element */}

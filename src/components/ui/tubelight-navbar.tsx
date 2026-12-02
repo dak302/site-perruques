@@ -55,11 +55,7 @@ export function NavBar({ items, className, active, label }: NavBarProps) {
                   initial={false}
                   transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 300, damping: 30 }}
                 >
-                  <div className="tubelight__tube">
-                    <div className="tubelight__glow tubelight__glow--1" />
-                    <div className="tubelight__glow tubelight__glow--2" />
-                    <div className="tubelight__glow tubelight__glow--3" />
-                  </div>
+                  <div className="tubelight__tube" />
                 </motion.div>
               )}
             </Link>
