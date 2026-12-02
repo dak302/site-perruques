@@ -351,3 +351,20 @@ p { margin: 0; }
 .choice:has(:focus-visible), .day:has(:focus-visible), .time:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 .sticky-book { transition: transform var(--base) var(--ease), opacity var(--base) var(--ease); }
 .sticky-book[data-shown="false"] { transform: translateY(100%); opacity: 0; pointer-events: none; }
+
+/* ---------- Galerie zoom au défilement ---------- */
+.zp { position: relative; height: 300vh; background: var(--stone-50); }
+.zp__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.zp__layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; will-change: transform; }
+.zp__tile { position: relative; width: 25vw; height: 25vh; overflow: hidden; border-radius: 4px; background: var(--stone-200); }
+.zp__tile img, .zp__tile svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* positions reprises du composant d'origine ; en hébreu la page est miroir, les tuiles restent au même endroit */
+.zp__layer--1 .zp__tile { top: -30vh; left: 5vw; height: 30vh; width: 35vw; }
+.zp__layer--2 .zp__tile { top: -10vh; left: -25vw; height: 45vh; width: 20vw; }
+.zp__layer--3 .zp__tile { left: 27.5vw; height: 25vh; width: 25vw; }
+.zp__layer--4 .zp__tile { top: 27.5vh; left: 5vw; height: 25vh; width: 20vw; }
+.zp__layer--5 .zp__tile { top: 27.5vh; left: -22.5vw; height: 25vh; width: 30vw; }
+.zp__layer--6 .zp__tile { top: 22.5vh; left: 25vw; height: 15vh; width: 15vw; }
+.zp-static { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 8px var(--gutter); }
+.zp-static__tile { aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--r-md); background: var(--stone-200); }
+.zp-static__tile img, .zp-static__tile svg { width: 100%; height: 100%; object-fit: cover; }

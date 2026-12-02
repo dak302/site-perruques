@@ -10,7 +10,9 @@ import { formatPrice, isLocale, localeTag, t, type Dict } from "@/lib/i18n";
 import { waLink } from "@/lib/phone";
 import { WigArt } from "@/components/WigArt";
 import { WigCard } from "@/components/WigCard";
-import { WigTag } from "@/components/WigTag";
+import { WigTag, wigAlt } from "@/components/WigTag";
+import { WigMedia } from "@/components/WigMedia";
+import { ZoomParallax } from "@/components/ZoomParallax";
 
 const photo = (name: string) => (fs.existsSync(path.join(process.cwd(), "public", "photos", name)) ? asset(`/photos/${name}`) : null);
 
@@ -51,6 +53,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
         </div>
       </section>
+
+      {/* Galerie qui zoome au défilement : les perruques du catalogue, la première au centre */}
+      {wigs.length > 0 && (
+        <ZoomParallax
+          label={d.wigsPreview.title}
+          items={Array.from({ length: 7 }, (_, i) => {
+            const w = wigs[i % wigs.length];
+            return <WigMedia key={i} wig={{ ...w, id: `zp${i}` }} alt={wigAlt(d, w)} />;
+          })}
+        />
+      )}
 
       {/* Perruques disponibles */}
       <section className="section" aria-labelledby="wigs-title">
