@@ -42,3 +42,7 @@ Une fois le domaine acheté (par exemple `florawigs.co.il`) :
 1. Dans le dépôt : Settings → Pages → Custom domain, écrire le domaine.
 2. Chez le registraire : un enregistrement `CNAME` de `www` vers `dak302.github.io`, et les enregistrements `A` du domaine nu vers les adresses GitHub Pages (185.199.108.153, .109.153, .110.153, .111.153).
 3. Dans `.github/workflows/pages.yml`, ajouter `BASE_PATH: ""` comme variable d'environnement de l'étape `npm run build`, puisque le site ne sera plus sous `/site-perruques`.
+
+## Photos d'exemple
+
+Les 6 photos actuelles du catalogue et la photo du haut de page sont des **exemples** libres de droits (licence Unsplash, usage commercial autorisé, sans attribution obligatoire), à remplacer par les vraies perruques de Flora Wigs. Photographes : Katie Mukhina (aussi en haut de page), gabbiistudios, Pau Patterson Photography, Marshal Quast, Chris Blonk, Valeriia Miller.

@@ -20,14 +20,16 @@ export type Wig = {
   note: string;
 };
 
-// EXEMPLES : à remplacer par les vraies perruques de Flora Wigs.
+// EXEMPLES : photos libres de droits (licence Unsplash), à remplacer par les vraies perruques de Flora Wigs.
+// Crédits : 1 Katie Mukhina, 2 gabbiistudios, 3 Pau Patterson Photography, 4 Marshal Quast,
+// 5 Chris Blonk, 6 Valeriia Miller — tous sur unsplash.com.
 export const wigs: Wig[] = [
-  { id: 1, title: "", length_cm: 55, texture: "wavy", color: "chestnut", price_from: 2400, photo: null, status: "available", note: "" },
-  { id: 2, title: "", length_cm: 40, texture: "straight", color: "dark-brown", price_from: 1900, photo: null, status: "available", note: "" },
-  { id: 3, title: "", length_cm: 28, texture: "straight", color: "black", price_from: 1600, photo: null, status: "available", note: "" },
-  { id: 4, title: "", length_cm: 60, texture: "curly", color: "honey", price_from: 2800, photo: null, status: "available", note: "" },
-  { id: 5, title: "", length_cm: 35, texture: "coily", color: "black", price_from: 2000, photo: null, status: "available", note: "" },
-  { id: 6, title: "", length_cm: 45, texture: "wavy", color: "blonde", price_from: 2200, photo: null, status: "reserved", note: "" },
+  { id: 1, title: "", length_cm: 50, texture: "curly", color: "red", price_from: 2600, photo: "flora-01.jpg", status: "available", note: "" },
+  { id: 2, title: "", length_cm: 45, texture: "wavy", color: "honey", price_from: 2200, photo: "flora-02.jpg", status: "available", note: "" },
+  { id: 3, title: "", length_cm: 50, texture: "curly", color: "chestnut", price_from: 2400, photo: "flora-03.jpg", status: "available", note: "" },
+  { id: 4, title: "", length_cm: 60, texture: "wavy", color: "dark-brown", price_from: 2800, photo: "flora-04.jpg", status: "available", note: "" },
+  { id: 5, title: "", length_cm: 65, texture: "straight", color: "blonde", price_from: 3000, photo: "flora-05.jpg", status: "available", note: "" },
+  { id: 6, title: "", length_cm: 40, texture: "straight", color: "brown", price_from: 1900, photo: "flora-06.jpg", status: "reserved", note: "" },
 ];
 
 export const visibleWigs = () => wigs.filter((w) => w.status !== "hidden");
