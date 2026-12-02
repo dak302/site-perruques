@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import "@fontsource/frank-ruhl-libre/400.css";
-import "@fontsource/frank-ruhl-libre/500.css";
-import "@fontsource/assistant/400.css";
-import "@fontsource/assistant/500.css";
-import "@fontsource/assistant/600.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/bellefair/400.css";
+import "@fontsource/heebo/300.css";
+import "@fontsource/heebo/400.css";
+import "@fontsource/heebo/500.css";
+import "@fontsource/heebo/600.css";
 import { site } from "@/lib/config";
 import { dirOf, isLocale, locales, t } from "@/lib/i18n";
 import { SiteHeader } from "@/components/SiteHeader";

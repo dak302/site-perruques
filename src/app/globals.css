@@ -20,8 +20,8 @@
   --warn: #8a5a12;
   --danger: #9a3226;
 
-  --font-display: "Frank Ruhl Libre", Georgia, serif;
-  --font-body: "Assistant", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Bellefair", Georgia, serif; /* Cormorant pour le latin, Bellefair prend le relais pour l'hébreu */
+  --font-body: "Heebo", system-ui, sans-serif;
 
   --r-sm: 8px;
   --r-md: 12px;
@@ -47,6 +47,7 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 17px;
+  font-weight: 300;
   line-height: 1.6;
   font-feature-settings: "tnum" 0;
 }
@@ -413,9 +414,12 @@ p { margin: 0; }
 
 @media (min-width: 900px) {
   .tubelight { top: 8px; bottom: auto; }
-  .tubelight__item { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 0; padding: 0 20px; font-size: 15px; font-weight: 600; }
+  .tubelight__item { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 0; padding: 0 20px; font-size: 15px; font-weight: 500; }
   .tubelight__icon { display: none; }
   .tubelight__bar { background: rgb(252 250 245 / 0.6); box-shadow: 0 2px 10px rgb(43 36 30 / 0.08); }
   .tubelight__tube { top: -6px; }
   .has-tubelight { padding-bottom: 0; }
 }
+
+/* Cormorant écrit les chiffres « à l'ancienne » (le 1 ressemble à un I) : chiffres droits partout */
+h1, h2, h3, .brand, .step__n, .bstep__n, .day__d, .gift__card { font-variant-numeric: lining-nums; }
