@@ -8,6 +8,7 @@ import "@fontsource/heebo/500.css";
 import "@fontsource/heebo/600.css";
 import { site } from "@/lib/config";
 import { dirOf, isLocale, locales, t } from "@/lib/i18n";
+import { pageMeta } from "@/lib/seo";
 import { SiteHeader } from "@/components/SiteHeader";
 import "../globals.css";
 
@@ -24,8 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const d = t(locale);
   return {
     title: { default: `${site.brand[locale]} · ${d.hero.title}`, template: `%s · ${site.brand[locale]}` },
-    description: d.hero.subtitle,
-    alternates: { languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])) },
+    ...pageMeta(locale, "", null, d.hero.subtitle),
   };
 }
 

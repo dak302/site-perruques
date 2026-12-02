@@ -2,12 +2,13 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { visibleWigs } from "@/data/wigs";
 import { isLocale, t } from "@/lib/i18n";
+import { pageMeta } from "@/lib/seo";
 import { WigCard } from "@/components/WigCard";
 import { WigCatalogue } from "@/components/WigCatalogue";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return isLocale(locale) ? { title: t(locale).wigs.title } : {};
+  return isLocale(locale) ? pageMeta(locale, "wigs/", t(locale).wigs.title, t(locale).wigs.lead) : {};
 }
 
 export default async function WigsPage({ params }: { params: Promise<{ locale: string }> }) {

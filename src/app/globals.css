@@ -430,3 +430,6 @@ h1, h2, h3, .brand, .step__n, .bstep__n, .day__d, .gift__card { font-variant-num
 /* À propos sans portrait : une colonne centrée au lieu d'une moitié vide */
 .about--text { grid-template-columns: 1fr !important; justify-items: center; text-align: center; }
 .about--text .about__text { max-width: 600px; justify-items: center; }
+
+/* <picture> ne doit pas casser les règles qui visent directement les <img> */
+picture { display: contents; }

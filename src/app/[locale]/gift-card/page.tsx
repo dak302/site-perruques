@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { isLocale, t } from "@/lib/i18n";
+import { pageMeta } from "@/lib/seo";
 import { GiftForm } from "@/components/GiftForm";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return isLocale(locale) ? { title: t(locale).giftPage.title } : {};
+  return isLocale(locale) ? pageMeta(locale, "gift-card/", t(locale).giftPage.title, t(locale).giftPage.lead) : {};
 }
 
 export default async function GiftPage({ params }: { params: Promise<{ locale: string }> }) {

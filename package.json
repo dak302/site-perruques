@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/images.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/images.mjs",
     "build": "next build",
     "typecheck": "tsc --noEmit"
   },
@@ -24,6 +26,7 @@
     "@types/node": "22.19.1",
     "@types/react": "19.1.17",
     "@types/react-dom": "19.1.11",
+    "sharp": "0.34.4",
     "typescript": "5.9.3"
   },
   "overrides": {

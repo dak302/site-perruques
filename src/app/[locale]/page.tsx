@@ -13,8 +13,9 @@ import { WigCard } from "@/components/WigCard";
 import { WigTag, wigAlt } from "@/components/WigTag";
 import { WigMedia } from "@/components/WigMedia";
 import { ZoomParallax } from "@/components/ZoomParallax";
+import { Picture } from "@/components/Picture";
 
-const photo = (name: string) => (fs.existsSync(path.join(process.cwd(), "public", "photos", name)) ? asset(`/photos/${name}`) : null);
+const photo = (name: string) => (fs.existsSync(path.join(process.cwd(), "public", "photos", name)) ? `/photos/${name}` : null);
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -44,8 +45,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
           <div className="hero__visual">
             {hero ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={hero} alt="" fetchPriority="high" />
+              <Picture src={hero} alt="" sizes="(min-width: 880px) 50vw, 100vw" eager width={1440} height={1800} />
             ) : (
               <WigArt id="hero" lengthCm={featured?.length_cm ?? 50} texture={featured?.texture ?? "wavy"} color={featured?.color ?? "chestnut"} />
             )}
@@ -60,7 +60,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           label={d.wigsPreview.title}
           items={Array.from({ length: 7 }, (_, i) => {
             const w = wigs[(i + 1) % wigs.length]; // décalé d'un cran : le centre n'est pas la photo du haut de page
-            return <WigMedia key={i} wig={{ ...w, id: `zp${i}` }} alt={wigAlt(d, w)} />;
+            return <WigMedia key={i} wig={{ ...w, id: `zp${i}` }} alt={wigAlt(d, w)} sizes="100vw" />;
           })}
         />
       )}
@@ -130,8 +130,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className={`wrap about${portrait ? "" : " about--text"}`}>
           {portrait && (
             <div className="about__photo">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={portrait} alt={site.ownerName[locale] || d.about.title} loading="lazy" />
+              <Picture src={portrait} alt={site.ownerName[locale] || d.about.title} sizes="(min-width: 880px) 40vw, 100vw" />
             </div>
           )}
           <div className="about__text">
