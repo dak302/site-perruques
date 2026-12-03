@@ -9,7 +9,7 @@ export const languageName: Record<Locale, string> = { he: "עברית", fr: "Fra
 
 type Dict = {
   nav: { home: string; appointment: string; wigs: string; services: string; about: string; visit: string; book: string; menu: string; close: string; skip: string };
-  hero: { title: string; subtitle: string; primary: string; secondary: string };
+  hero: { title: string; titleA: string; titleB: string; subtitle: string; primary: string; secondary: string };
   wigsPreview: { title: string; lead: string; all: string };
   services: { title: string; wigsGroup: string; hairGroup: string; from: string; onSite: string; minutes: string; book: string };
   steps: { title: string; items: { title: string; text: string }[] };
@@ -47,6 +47,8 @@ const he: Dict = {
   nav: { home: "בית", appointment: "תור", wigs: "פאות", services: "שירותים", about: "קצת עליי", visit: "איך מגיעים", book: "קביעת תור", menu: "תפריט", close: "סגירה", skip: "דילוג לתוכן" },
   hero: {
     title: "פאות ותסרוקות, ברחוב יפו 153",
+    titleA: "פאות ותסרוקות,",
+    titleB: "ברחוב יפו 153",
     subtitle: "פאות מוכנות, חפיפה וסירוק פאות, ותספורת – בסטודיו הביתי שלי בירושלים",
     primary: "קביעת תור",
     secondary: "לראות את הפאות",
@@ -117,6 +119,8 @@ const fr: Dict = {
   nav: { home: "Accueil", appointment: "Rendez-vous", wigs: "Perruques", services: "Prestations", about: "À propos", visit: "Venir", book: "Prendre rendez-vous", menu: "Menu", close: "Fermer", skip: "Aller au contenu" },
   hero: {
     title: "Perruques et coiffure, rue Jaffa à Jérusalem",
+    titleA: "Perruques et coiffure,",
+    titleB: "rue Jaffa à Jérusalem",
     subtitle: "Perruques prêtes à porter, entretien et coiffure, dans mon atelier à la maison",
     primary: "Prendre rendez-vous",
     secondary: "Voir les perruques",
@@ -187,6 +191,8 @@ const en: Dict = {
   nav: { home: "Home", appointment: "Book", wigs: "Wigs", services: "Services", about: "About", visit: "Visit", book: "Book an appointment", menu: "Menu", close: "Close", skip: "Skip to content" },
   hero: {
     title: "Wigs and hair, on Jaffa Street in Jerusalem",
+    titleA: "Wigs and hair,",
+    titleB: "on Jaffa Street in Jerusalem",
     subtitle: "Ready-to-wear wigs, wig care and haircuts, in my home studio",
     primary: "Book an appointment",
     secondary: "See the wigs",

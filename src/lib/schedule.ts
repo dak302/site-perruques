@@ -48,3 +48,18 @@ export function slotsFor(day: string, minutes: number): string[] {
   for (let s = toMin(h.open); s + minutes <= toMin(h.close); s += SLOT_STEP) if (s >= earliest) out.push(toHHMM(s));
   return out;
 }
+
+// Résumé des horaires sur une ligne, en regroupant les jours qui se suivent avec les mêmes heures :
+// « dim.–jeu. 09:00–18:00 · ven. 09:00–13:00 ».
+export function hoursSummary(localeTag: string) {
+  const day = (i: number) => new Intl.DateTimeFormat(localeTag, { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2023, 0, 1 + i)));
+  const groups: { from: number; to: number; h: string }[] = [];
+  hours.forEach((x, i) => {
+    if (!x) return;
+    const h = `${x.open}–${x.close}`;
+    const last = groups[groups.length - 1];
+    if (last && last.h === h && last.to === i - 1) last.to = i;
+    else groups.push({ from: i, to: i, h });
+  });
+  return groups.map((g) => ({ days: `${day(g.from)}${g.to > g.from ? `–${day(g.to)}` : ""}`, time: g.h }));
+}

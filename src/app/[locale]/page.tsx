@@ -7,13 +7,15 @@ import { hours, services, site, type Locale } from "@/lib/config";
 import { visibleWigs } from "@/data/wigs";
 import { asset } from "@/lib/asset";
 import { formatPrice, isLocale, localeTag, t, type Dict } from "@/lib/i18n";
-import { waLink } from "@/lib/phone";
+import { displayLocal, waLink } from "@/lib/phone";
 import { WigArt } from "@/components/WigArt";
 import { WigCard } from "@/components/WigCard";
 import { WigTag, wigAlt } from "@/components/WigTag";
 import { WigMedia } from "@/components/WigMedia";
 import { ZoomParallax } from "@/components/ZoomParallax";
 import { Picture } from "@/components/Picture";
+import { HeroSection } from "@/components/ui/hero-section-2";
+import { hoursSummary } from "@/lib/schedule";
 
 const photo = (name: string) => (fs.existsSync(path.join(process.cwd(), "public", "photos", name)) ? `/photos/${name}` : null);
 
@@ -29,30 +31,33 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <>
       {/* Haut de page */}
-      <section className="hero">
-        <div className="wrap hero__grid">
-          <div className="hero__text">
-            <h1>{d.hero.title}</h1>
-            <p>{d.hero.subtitle}</p>
-            <div className="hero__actions">
-              <Link href={`/${locale}/book`} className="btn btn--primary">{d.hero.primary}</Link>
-              <Link href={`/${locale}/wigs`} className="btn btn--ghost">{d.hero.secondary}</Link>
-            </div>
-            <span className="hero__address">
-              <MapPin size={16} strokeWidth={1.5} aria-hidden="true" />
-              {site.address[locale]}
-            </span>
-          </div>
-          <div className="hero__visual">
-            {hero ? (
-              <Picture src={hero} alt="" sizes="(min-width: 880px) 50vw, 100vw" eager width={1440} height={1800} />
-            ) : (
-              <WigArt id="hero" lengthCm={featured?.length_cm ?? 50} texture={featured?.texture ?? "wavy"} color={featured?.color ?? "chestnut"} />
-            )}
-            {featured && <WigTag d={d} lengthCm={featured.length_cm} texture={featured.texture} color={featured.color} />}
-          </div>
-        </div>
-      </section>
+      <HeroSection
+        title={<>{d.hero.titleA} <em>{d.hero.titleB}</em></>}
+        subtitle={d.hero.subtitle}
+        primary={{ text: d.hero.primary, href: asset(`/${locale}/book/`) }}
+        secondary={{ text: d.hero.secondary, href: asset(`/${locale}/wigs/`) }}
+        image={
+          hero ? (
+            <Picture src={hero} alt="" sizes="(min-width: 880px) 42vw, 100vw" eager width={1440} height={1800} />
+          ) : (
+            <WigArt id="hero" lengthCm={featured?.length_cm ?? 50} texture={featured?.texture ?? "wavy"} color={featured?.color ?? "chestnut"} />
+          )
+        }
+        overlay={featured && <WigTag d={d} lengthCm={featured.length_cm} texture={featured.texture} color={featured.color} />}
+        contactInfo={[
+          { type: "phone", label: `WhatsApp ${displayLocal(site.whatsapp)}`, href: waLink(site.whatsapp) },
+          { type: "address", label: site.address[locale], href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.mapsQuery)}` },
+          {
+            type: "hours",
+            label: hoursSummary(localeTag[locale]).map((g, i) => (
+              <span key={i} className="hs2__hours">
+                {i > 0 && <span aria-hidden="true"> · </span>}
+                {g.days} <span dir="ltr">{g.time}</span>
+              </span>
+            )),
+          },
+        ]}
+      />
 
       {/* Galerie qui zoome au défilement : les perruques du catalogue, la première au centre */}
       {wigs.length > 0 && (
