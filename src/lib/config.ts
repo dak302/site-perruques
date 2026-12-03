@@ -40,7 +40,7 @@ export type Service = {
   name: Localized;
   description: Localized;
   minutes: number;
-  // À COMPLÉTER : prix « à partir de » en shekels, null pour « prix sur place ».
+  // Prix « à partir de » en shekels, ou null pour afficher « Prix sur place ».
   priceFrom: number | null;
   group: "wigs" | "hair";
 };
@@ -50,7 +50,7 @@ export const services: Service[] = [
     id: "wig-care",
     group: "wigs",
     minutes: 90,
-    priceFrom: 150,
+    priceFrom: null,
     name: { he: "חפיפה וסירוק פאה", fr: "Lavage et coiffage de perruque", en: "Wig wash and styling" },
     description: {
       he: "חפיפה עדינה, ייבוש וסירוק מחדש, כדי שהפאה תיראה כמו ביום הראשון",
@@ -74,7 +74,7 @@ export const services: Service[] = [
     id: "cut",
     group: "hair",
     minutes: 60,
-    priceFrom: 120,
+    priceFrom: null,
     name: { he: "תספורת ופן", fr: "Coupe et brushing", en: "Cut and blow-dry" },
     description: {
       he: "תספורת לפי מבנה השיער ופן לסיום",
@@ -86,7 +86,7 @@ export const services: Service[] = [
     id: "colour",
     group: "hair",
     minutes: 120,
-    priceFrom: 250,
+    priceFrom: null,
     name: { he: "צבע", fr: "Couleur", en: "Colour" },
     description: {
       he: "צבע מלא או חידוש שורשים, עם פן",
